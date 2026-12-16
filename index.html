@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Technology &amp; Systems</title>
+  <meta name="description" content="Personal home base of Your Name — technology systems, operational workflows, and practical craft.">
+  <!-- Inter & JetBrains Mono for crisp modern typography and tabular clock digits -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       Theme Design Tokens: Pebble (#EEEEEE), YAM (#EA9216), Cadet Blue (#3A4750), High Tide (#313841)
+       ========================================================================== */
+    :root {
+      --pebble: #EEEEEE;
+      --yam: #EA9216;
+      --yam-hover: #f39d24;
+      --cadet-blue: #3A4750;
+      --high-tide: #313841;
+      --max-width: 1040px;
+    }
+
+    /* Dark Mode (Default / Primary Showcase: High Tide & Cadet Blue + YAM & Pebble) */
+    :root,
+    [data-theme="dark"] {
+      --bg: var(--high-tide);
+      --surface: var(--cadet-blue);
+      --surface-subtle: #323d45;
+      --text: var(--pebble);
+      --text-muted: rgba(238, 238, 238, 0.8);
+      --text-faint: rgba(238, 238, 238, 0.62);
+      --accent: var(--yam);
+      --accent-contrast: var(--high-tide);
+      --accent-soft: rgba(234, 146, 22, 0.14);
+      --accent-border: rgba(234, 146, 22, 0.42);
+      --border: rgba(238, 238, 238, 0.12);
+      --border-hover: rgba(234, 146, 22, 0.5);
+      --shadow-sm: 0 2px 6px rgba(18, 22, 26, 0.22);
+      --shadow-hover: 0 14px 30px -6px rgba(15, 18, 22, 0.42);
+      --grid-line: rgba(238, 238, 238, 0.06);
+      --toolbar-bg: rgba(49, 56, 65, 0.9);
+    }
+
+    /* Light Mode (Toggleable: Pebble & Crisp White + High Tide, Cadet Blue & YAM) */
+    [data-theme="light"] {
+      --bg: var(--pebble);
+      --surface: #ffffff;
+      --surface-subtle: #f7f8f9;
+      --text: var(--high-tide);
+      --text-muted: var(--cadet-blue);
+      --text-faint: rgba(58, 71, 80, 0.72);
+      --accent: var(--yam);
+      --accent-text: #b86c04;
+      --accent-contrast: var(--high-tide);
+      --accent-soft: rgba(234, 146, 22, 0.13);
+      --accent-border: rgba(234, 146, 22, 0.42);
+      --border: rgba(58, 71, 80, 0.16);
+      --border-hover: rgba(234, 146, 22, 0.65);
+      --shadow-sm: 0 2px 6px rgba(49, 56, 65, 0.05);
+      --shadow-hover: 0 12px 26px -6px rgba(49, 56, 65, 0.11);
+      --grid-line: rgba(58, 71, 80, 0.07);
+      --toolbar-bg: rgba(238, 238, 238, 0.9);
+    }
+
+    /* ==========================================================================
+       Base & Reset
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ==========================================================================
+       Preview Control Bar with Palette Swatches & Mode Switcher
+       ========================================================================== */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background-color: var(--toolbar-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .preview-bar-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .preview-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .preview-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .preview-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--yam);
+    }
+
+    .swatch-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .theme-toggle-group {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 0.22rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 0.2rem;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.32rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+    }
+
+    .theme-btn.active {
+      background: var(--yam);
+      color: var(--high-tide);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       Page Shell & Navigation
+       ========================================================================== */
+    .page-wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4.5rem;
+    }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 0.25rem 0.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--yam);
+      color: var(--high-tide);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.92rem;
+    }
+
+    .site-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--yam);
+    }
+
+    /* ==========================================================================
+       Asymmetric 12-Column Bento Grid Architecture
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
+    }
+
+    .bento-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease,
+                  background-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Desktop Spans */
+    .span-hero {
+      grid-column: span 8;
+    }
+
+    .span-location {
+      grid-column: span 4;
+    }
+
+    .span-focus-half {
+      grid-column: span 6;
+    }
+
+    .span-focus-narrow {
+      grid-column: span 5;
+    }
+
+    .span-focus-wide {
+      grid-column: span 7;
+    }
+
+    .span-beyond {
+      grid-column: span 7;
+    }
+
+    .span-connect {
+      grid-column: span 5;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .span-hero,
+      .span-location {
+        grid-column: span 12;
+      }
+
+      .span-focus-half,
+      .span-focus-narrow,
+      .span-focus-wide,
+      .span-beyond,
+      .span-connect {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .span-hero,
+      .span-location,
+      .span-focus-half,
+      .span-focus-narrow,
+      .span-focus-wide,
+      .span-beyond,
+      .span-connect {
+        grid-column: span 1;
+      }
+
+      .bento-card {
+        padding: 1.4rem;
+      }
+    }
+
+    /* ==========================================================================
+       Card Typography & Internal Elements
+       ========================================================================== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text, var(--yam));
+      margin-bottom: 0.85rem;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text, var(--yam));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.9rem;
+    }
+
+    .hero-highlight {
+      color: var(--accent-text, var(--yam));
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin: 0 0 0.75rem;
+      max-width: 58ch;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.5rem;
+    }
+
+    .card-body {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    /* Keyword Tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.25rem;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    /* ==========================================================================
+       Location & Live Central Time Tile
+       ========================================================================== */
+    .location-card {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .location-motif {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .radar-wrap {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .radar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .radar-pulse {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--yam);
+      opacity: 0.35;
+      animation: pulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .radar-core {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--yam);
+      box-shadow: 0 0 0 3px var(--surface);
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.6);
+        opacity: 0.65;
+      }
+      80%, 100% {
+        transform: scale(2.15);
+        opacity: 0;
+      }
+    }
+
+    .location-city {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.2rem;
+    }
+
+    .location-coords {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      margin: 0 0 1.25rem;
+    }
+
+    .clock-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .clock-time {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--yam);
+    }
+
+    /* ==========================================================================
+       Connect Card Action Links (High-Contrast YAM Primary CTA + Clean Secondary Links)
+       ========================================================================== */
+    .connect-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 1.15rem;
+    }
+
+    .connect-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.62rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .connect-btn:hover {
+      border-color: var(--yam);
+      color: var(--accent-text, var(--yam));
+    }
+
+    /* Primary Email CTA in YAM (#EA9216) with High Tide (#313841) bold text */
+    .connect-btn.primary-cta {
+      background-color: var(--yam);
+      border-color: var(--yam);
+      color: var(--high-tide);
+      font-weight: 700;
+    }
+
+    .connect-btn.primary-cta:hover {
+      background-color: var(--yam-hover);
+      border-color: var(--yam-hover);
+      color: var(--high-tide);
+    }
+
+    .connect-btn span.arrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--text-faint);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .connect-btn.primary-cta span.arrow {
+      color: var(--high-tide);
+    }
+
+    .connect-btn:hover span.arrow {
+      transform: translateX(2px);
+      color: var(--accent-text, var(--yam));
+    }
+
+    .connect-btn.primary-cta:hover span.arrow {
+      color: var(--high-tide);
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-faint);
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Interactive Preview Bar (Remove this block when deploying live) -->
+  <div class="preview-bar" role="region" aria-label="Palette and theme preview controls">
+    <div class="preview-bar-inner">
+      <div class="preview-left">
+        <span class="preview-label">
+          <span class="preview-dot"></span>
+          Palette Preview
+        </span>
+        <div class="swatch-strip" aria-label="Color palette reference">
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#EEEEEE"></span>Pebble #EEEEEE</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#EA9216"></span>YAM #EA9216</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#3A4750"></span>Cadet Blue #3A4750</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#313841"></span>High Tide #313841</span>
+        </div>
+      </div>
+      <div class="theme-toggle-group">
+        <button type="button" class="theme-btn active" id="btn-dark" onclick="setTheme('dark')">Dark Mode</button>
+        <button type="button" class="theme-btn" id="btn-light" onclick="setTheme('light')">Light Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- Clean Header with Future Blog Slot -->
+    <header class="site-header">
+      <a href="#top" class="brand">
+        <span class="brand-mark">YN</span>
+        <span>Your Name</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#focus">Focus</a>
+        <a href="#beyond-work">Beyond Work</a>
+        <a href="#connect">Connect</a>
+        <!-- Uncomment when you are ready to launch a blog or notes section:
+        <a href="/writing/">Writing</a>
+        -->
+      </nav>
+    </header>
+
+    <!-- Asymmetric 12-Column Bento Grid -->
+    <main id="top" class="bento-grid">
+      
+      <!-- 1. Wide Primary Intro Hero Card (8 cols) -->
+      <section class="bento-card span-hero" aria-labelledby="hero-heading">
+        <div>
+          <div class="eyebrow">Technology &amp; Systems</div>
+          <h1 id="hero-heading" class="hero-title">Hi, I’m <span class="hero-highlight">[Your Name]</span>.</h1>
+          <p class="hero-lead">
+            I’m a technology worker focused on keeping <span class="hero-highlight">complex systems reliable</span>, untangling operational workflows, and making everyday tools work better for the people who depend on them.
+          </p>
+        </div>
+        <p class="hero-sub">
+          This is my evergreen home base on the web—a straightforward snapshot of how I approach technical craft and what occupies my attention outside of work.
+        </p>
+      </section>
+
+      <!-- 2. Location & Live Local Time Status Tile (4 cols) -->
+      <aside class="bento-card span-location location-card" aria-label="Location and current local time">
+        <!-- Minimalist SVG Coordinate/Grid Motif -->
+        <svg class="location-motif" width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+          <circle cx="42" cy="42" r="34" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="3 3"/>
+          <circle cx="42" cy="42" r="20" stroke="#EA9216" stroke-opacity="0.35"/>
+          <line x1="42" y1="2" x2="42" y2="82" stroke="currentColor" stroke-opacity="0.18"/>
+          <line x1="2" y1="42" x2="82" y2="42" stroke="currentColor" stroke-opacity="0.18"/>
+          <circle cx="56" cy="28" r="2.5" fill="#EA9216"/>
+        </svg>
+
+        <div>
+          <div class="radar-wrap" aria-hidden="true">
+            <div class="radar-ring"></div>
+            <div class="radar-pulse"></div>
+            <div class="radar-core"></div>
+          </div>
+          <div class="eyebrow">Base</div>
+          <h2 class="location-city">Eagan / Twin Cities, MN</h2>
+          <p class="location-coords">44.8041° N, 93.1669° W</p>
+        </div>
+        <div class="clock-box">
+          <span class="clock-time" id="local-clock">--:--:-- CT</span>
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            Central Time
+          </span>
+        </div>
+      </aside>
+
+      <!-- 3A. Focus Area 1 — Systems & Reliability (6 cols) -->
+      <article id="focus" class="bento-card span-focus-half">
+        <div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <h2 class="card-title">Systems &amp; Reliability</h2>
+          <p class="card-body">
+            Designing and supporting practical infrastructure that stays out of the way. I enjoy methodical root-cause troubleshooting, resilient architecture, and dependable tooling.
+          </p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Infrastructure</span>
+          <span class="tag">Root-Cause Analysis</span>
+          <span class="tag">Dependable Tooling</span>
+        </div>
+      </article>
+
+      <!-- 3B. Focus Area 2 — Knowledge & Workflows (6 cols) -->
+      <article class="bento-card span-focus-half">
+        <div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h2 class="card-title">Knowledge &amp; Workflows</h2>
+          <p class="card-body">
+            Building durable habits around plain-text notes, structured information, and lightweight automation so institutional context never gets lost.
+          </p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Plain-Text Notes</span>
+          <span class="tag">Structured Info</span>
+          <span class="tag">Lightweight Automation</span>
+        </div>
+      </article>
+
+      <!-- 3C. Focus Area 3 — Self-Hosting & Tinkering (5 cols) -->
+      <article class="bento-card span-focus-narrow">
+        <div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </div>
+          <h2 class="card-title">Self-Hosting &amp; Tinkering</h2>
+          <p class="card-body">
+            Running personal services on open-source software, experimenting with Linux, and maintaining an independent corner of the internet.
+          </p>
+        </div>
+      </article>
+
+      <!-- 3D. Focus Area 4 — Practical Craft (7 cols) -->
+      <article class="bento-card span-focus-wide">
+        <div>
+          <div class="card-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h2 class="card-title">Practical Craft</h2>
+          <p class="card-body">
+            Choosing simple, durable solutions over unnecessary complexity. Whether working inside large enterprise systems or small side projects, good engineering respects the people who have to operate it tomorrow.
+          </p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Simplicity</span>
+          <span class="tag">Durability</span>
+          <span class="tag">Systems Thinking</span>
+        </div>
+      </article>
+
+      <!-- 4. Beyond Work Human Context Card (7 cols) -->
+      <section id="beyond-work" class="bento-card span-beyond" aria-labelledby="beyond-heading">
+        <div>
+          <div class="eyebrow">Beyond Work</div>
+          <h2 id="beyond-heading" class="card-title">Away from the Terminal</h2>
+          <p class="card-body">
+            When I step away from systems and screens, you’ll usually find me logging miles on a run, pitching in on local community and youth sports projects, or mapping out the next family trip.
+          </p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Running</span>
+          <span class="tag">Community &amp; Youth Sports</span>
+          <span class="tag">Family Travel</span>
+        </div>
+      </section>
+
+      <!-- 5. Connect Card (5 cols) -->
+      <section id="connect" class="bento-card span-connect" aria-labelledby="connect-heading">
+        <div>
+          <div class="eyebrow">Connect</div>
+          <h2 id="connect-heading" class="card-title">Say Hello</h2>
+          <p class="card-body">
+            Always glad to compare notes on systems, workflows, or anything on this page.
+          </p>
+        </div>
+        <div class="connect-links">
+          <a href="" class="connect-btn primary-cta">
+            <span>me at gscottwalters dot org</span>
+            <span class="arrow" aria-hidden="true">-&gt;</span>
+          </a>
+          <a href="https://github.com/gscottwalters" target="_blank" rel="noopener noreferrer" class="connect-btn">
+            <span>GitHub</span>
+            <span class="arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="https://linkedin.com/in/gscottwalters" target="_blank" rel="noopener noreferrer" class="connect-btn">
+            <span>LinkedIn</span>
+            <span class="arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>Built with semantic HTML &amp; CSS Grid.</p>
+      <p>Evergreen edition — ready for future writing.</p>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Theme Switcher for Preview (Dark Mode default with High Tide & Cadet Blue; Light Mode with Pebble)
+     */
+    function setTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      const btnLight = document.getElementById('btn-light');
+      const btnDark = document.getElementById('btn-dark');
+      if (btnLight && btnDark) {
+        btnLight.classList.toggle('active', mode === 'light');
+        btnDark.classList.toggle('active', mode === 'dark');
+      }
+    }
+
+    /**
+     * Live Central Time (America/Chicago) Clock for Location Tile
+     */
+    function updateCentralClock() {
+      const clockEl = document.getElementById('local-clock');
+      if (!clockEl) return;
+
+      try {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/Chicago',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+          timeZoneName: 'short'
+        });
+        clockEl.textContent = formatter.format(now);
+      } catch (err) {
+        clockEl.textContent = 'Central Time';
+      }
+    }
+
+    updateCentralClock();
+    setInterval(updateCentralClock, 1000);
+  </script>
+</body>
+</html>
