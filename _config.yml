@@ -1,0 +1,12 @@
+title: G. Scott Walters
+description: Personal home base of G. Scott Walters — data, AI and enterprise HR systems.
+url: https://gscottwalters.org
+permalink: /blog/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,655 @@
+    /* ==========================================================================
+       Theme Design Tokens: Pebble (#EEEEEE), YAM (#EA9216), Cadet Blue (#3A4750), High Tide (#313841)
+       ========================================================================== */
+    :root {
+      --pebble: #EEEEEE;
+      --yam: #EA9216;
+      --yam-hover: #f39d24;
+      --cadet-blue: #3A4750;
+      --high-tide: #313841;
+      --max-width: 1040px;
+    }
+
+    /* Dark Mode (Default / Primary Showcase: High Tide & Cadet Blue + YAM & Pebble) */
+    :root,
+    [data-theme="dark"] {
+      --bg: var(--high-tide);
+      --surface: var(--cadet-blue);
+      --surface-subtle: #323d45;
+      --text: var(--pebble);
+      --text-muted: rgba(238, 238, 238, 0.8);
+      --text-faint: rgba(238, 238, 238, 0.62);
+      --accent: var(--yam);
+      --accent-contrast: var(--high-tide);
+      --accent-soft: rgba(234, 146, 22, 0.14);
+      --accent-border: rgba(234, 146, 22, 0.42);
+      --border: rgba(238, 238, 238, 0.12);
+      --border-hover: rgba(234, 146, 22, 0.5);
+      --shadow-sm: 0 2px 6px rgba(18, 22, 26, 0.22);
+      --shadow-hover: 0 14px 30px -6px rgba(15, 18, 22, 0.42);
+      --grid-line: rgba(238, 238, 238, 0.06);
+      --toolbar-bg: rgba(49, 56, 65, 0.9);
+    }
+
+    /* Light Mode (Toggleable: Pebble & Crisp White + High Tide, Cadet Blue & YAM) */
+    [data-theme="light"] {
+      --bg: var(--pebble);
+      --surface: #ffffff;
+      --surface-subtle: #f7f8f9;
+      --text: var(--high-tide);
+      --text-muted: var(--cadet-blue);
+      --text-faint: rgba(58, 71, 80, 0.72);
+      --accent: var(--yam);
+      --accent-text: #b86c04;
+      --accent-contrast: var(--high-tide);
+      --accent-soft: rgba(234, 146, 22, 0.13);
+      --accent-border: rgba(234, 146, 22, 0.42);
+      --border: rgba(58, 71, 80, 0.16);
+      --border-hover: rgba(234, 146, 22, 0.65);
+      --shadow-sm: 0 2px 6px rgba(49, 56, 65, 0.05);
+      --shadow-hover: 0 12px 26px -6px rgba(49, 56, 65, 0.11);
+      --grid-line: rgba(58, 71, 80, 0.07);
+      --toolbar-bg: rgba(238, 238, 238, 0.9);
+    }
+
+    /* ==========================================================================
+       Base & Reset
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ==========================================================================
+       Preview Control Bar with Palette Swatches & Mode Switcher
+       ========================================================================== */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background-color: var(--toolbar-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .preview-bar-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .preview-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .preview-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .preview-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--yam);
+    }
+
+    .swatch-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .theme-toggle-group {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      padding: 0.22rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 0.2rem;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.32rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+    }
+
+    .theme-btn.active {
+      background: var(--yam);
+      color: var(--high-tide);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       Page Shell & Navigation
+       ========================================================================== */
+    .page-wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4.5rem;
+    }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 0.25rem 0.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--yam);
+      color: var(--high-tide);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.92rem;
+    }
+
+    .site-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--yam);
+    }
+
+    /* ==========================================================================
+       Asymmetric 12-Column Bento Grid Architecture
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
+    }
+
+    .bento-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease,
+                  background-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Desktop Spans */
+    .span-hero {
+      grid-column: span 8;
+    }
+
+    .span-location {
+      grid-column: span 4;
+    }
+
+    .span-focus-half {
+      grid-column: span 6;
+    }
+
+    .span-focus-narrow {
+      grid-column: span 5;
+    }
+
+    .span-focus-wide {
+      grid-column: span 7;
+    }
+
+    .span-beyond {
+      grid-column: span 7;
+    }
+
+    .span-connect {
+      grid-column: span 5;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .span-hero,
+      .span-location {
+        grid-column: span 12;
+      }
+
+      .span-focus-half,
+      .span-focus-narrow,
+      .span-focus-wide,
+      .span-beyond,
+      .span-connect {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .span-hero,
+      .span-location,
+      .span-focus-half,
+      .span-focus-narrow,
+      .span-focus-wide,
+      .span-beyond,
+      .span-connect {
+        grid-column: span 1;
+      }
+
+      .bento-card {
+        padding: 1.4rem;
+      }
+    }
+
+    /* ==========================================================================
+       Card Typography & Internal Elements
+       ========================================================================== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text, var(--yam));
+      margin-bottom: 0.85rem;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text, var(--yam));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.9rem;
+    }
+
+    .hero-highlight {
+      color: var(--accent-text, var(--yam));
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin: 0 0 0.75rem;
+      max-width: 58ch;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.5rem;
+    }
+
+    .card-body {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    /* Keyword Tags */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.25rem;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    /* ==========================================================================
+       Location & Live Central Time Tile
+       ========================================================================== */
+    .location-card {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .location-motif {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .radar-wrap {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .radar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .radar-pulse {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--yam);
+      opacity: 0.35;
+      animation: pulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .radar-core {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--yam);
+      box-shadow: 0 0 0 3px var(--surface);
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.6);
+        opacity: 0.65;
+      }
+      80%, 100% {
+        transform: scale(2.15);
+        opacity: 0;
+      }
+    }
+
+    .location-city {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.2rem;
+    }
+
+    .location-coords {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      margin: 0 0 1.25rem;
+    }
+
+    .clock-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .clock-time {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--yam);
+    }
+
+    /* ==========================================================================
+       Connect Card Action Links (High-Contrast YAM Primary CTA + Clean Secondary Links)
+       ========================================================================== */
+    .connect-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 1.15rem;
+    }
+
+    .connect-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.62rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .connect-btn:hover {
+      border-color: var(--yam);
+      color: var(--accent-text, var(--yam));
+    }
+
+    /* Primary Email CTA in YAM (#EA9216) with High Tide (#313841) bold text */
+    .connect-btn.primary-cta {
+      background-color: var(--yam);
+      border-color: var(--yam);
+      color: var(--high-tide);
+      font-weight: 700;
+    }
+
+    .connect-btn.primary-cta:hover {
+      background-color: var(--yam-hover);
+      border-color: var(--yam-hover);
+      color: var(--high-tide);
+    }
+
+    .connect-btn span.arrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--text-faint);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .connect-btn.primary-cta span.arrow {
+      color: var(--high-tide);
+    }
+
+    .connect-btn:hover span.arrow {
+      transform: translateX(2px);
+      color: var(--accent-text, var(--yam));
+    }
+
+    .connect-btn.primary-cta:hover span.arrow {
+      color: var(--high-tide);
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-faint);
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+  
+    /* ==========================================================================
+       Blog: posts, prose, post list
+       ========================================================================== */
+    .post-card { display: block; max-width: 760px; margin: 0 auto 1.5rem; }
+    .post-card:hover { transform: none; }
+    .post-meta { color: var(--text-faint); font-family: "JetBrains Mono", monospace; font-size: 0.78rem; margin: 0 0 1rem; }
+    .prose { font-size: 1.02rem; line-height: 1.72; color: var(--text); }
+    .prose h2, .prose h3 { letter-spacing: -0.02em; line-height: 1.25; margin: 2rem 0 0.6rem; }
+    .prose p, .prose ul, .prose ol, .prose pre, .prose blockquote { margin: 0 0 1.1rem; }
+    .prose a { color: var(--accent-text, var(--yam)); }
+    .prose img { max-width: 100%; border-radius: 12px; }
+    .prose blockquote { border-left: 3px solid var(--accent-border); padding-left: 1rem; color: var(--text-muted); }
+    .prose code { font-family: "JetBrains Mono", monospace; font-size: 0.88em; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 5px; padding: 0.1rem 0.35rem; }
+    .prose pre { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; overflow-x: auto; }
+    .prose pre code { background: none; border: none; padding: 0; }
+    .back-link { display: block; max-width: 760px; margin: 0 auto; font-size: 0.9rem; }
+    .back-link a { color: var(--text-muted); text-decoration: none; }
+    .back-link a:hover { color: var(--yam); }
+    .post-link { text-decoration: none; color: inherit; }
+    .post-link:hover .card-title { color: var(--accent-text, var(--yam)); }
