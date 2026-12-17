@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="bento-card post-card">
+  <div class="eyebrow">Writing</div>
+  <h1 class="hero-title">{{ page.title }}</h1>
+  <p class="post-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
+  <div class="prose">{{ content }}</div>
+  {% if page.tags %}<div class="tag-row">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+</article>
+<p class="back-link"><a href="/blog/">&larr; All posts</a></p>

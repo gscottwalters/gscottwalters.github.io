@@ -1,0 +1,35 @@
+---
+layout: default
+title: Writing
+description: Notes on data, databases, AI and the systems around them.
+permalink: /blog/
+---
+<main class="bento-grid">
+  <section class="bento-card span-hero">
+    <div>
+      <div class="eyebrow">Writing</div>
+      <h1 class="hero-title">Notes from the <span class="hero-highlight">field</span>.</h1>
+      <p class="hero-lead">Data, databases, AI and the systems around them.</p>
+    </div>
+  </section>
+  <aside class="bento-card span-location">
+    <div>
+      <div class="eyebrow">Subscribe</div>
+      <h2 class="card-title">RSS</h2>
+      <p class="card-body">Follow along in your feed reader.</p>
+    </div>
+    <div class="connect-links"><a href="{{ '/feed.xml' | relative_url }}" class="connect-btn primary-cta"><span>feed.xml</span><span class="arrow" aria-hidden="true">&#8599;</span></a></div>
+  </aside>
+  {% for post in site.posts %}
+  <a href="{{ post.url | relative_url }}" class="post-link span-focus-half" style="grid-column: span 6;">
+    <article class="bento-card" style="height:100%;">
+      <div>
+        <div class="eyebrow">{{ post.date | date: "%b %-d, %Y" }}</div>
+        <h2 class="card-title">{{ post.title }}</h2>
+        <p class="card-body">{{ post.excerpt | strip_html | truncate: 160 }}</p>
+      </div>
+      {% if post.tags %}<div class="tag-row">{% for t in post.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+    </article>
+  </a>
+  {% endfor %}
+</main>
