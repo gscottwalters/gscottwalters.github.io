@@ -1,8 +1,6 @@
 ---
 layout: post
-title: "Hello, world"
+title: "Welcome to the new blog, same as the old blog"
 tags: [meta]
 ---
-This is a sample post. Replace it, or delete this file.
-
-Posts are Markdown files in `_posts/` named `YYYY-MM-DD-title.md`. Push one to GitHub and the site rebuilds on its own.
+I migrated my home page from blogger, to GitHub. I've hosted my blog on Google for YEARS, and before that I think I wrote my own blogging software (poorly) in PHP and MySQL and hosted on SEANIC.net. But, now I've stepped into the 21st century. 
