@@ -20,3 +20,12 @@ No, not really. A honey pot is a security service meant to attract malicious bot
 
 Canary Tokens are almost the opposite. If your token is captured AND someone attempts to use it, then you get a notification that something is wrong and your system is insecure. 
 
+## How do I use Canary Tokens?
+
+I have a homelab, which is behind a firewall and only a handful of services exposed, but I'm not a security expert. So I created a fake AWS access key and secret key and put it in my credentials file. This way, if something does manage to crack my machine and steal my keys, I'll know. 
+
+There are several other *canaries* which can be used. The Canary Token website can create terraform scripts which can create canary services in AWS. There are also credit card canaries which you can add to digital wallets or password vaults, and even database canaries which can monitor for specific queries in MySQL or SQL Server databases. 
+
+## Bottomline
+
+Canary Tokens won't prevent unauthorized access to your network. But, they offer an extra layer of visibility should something attempt to use information gained either through malicious intent or poor practices. And best of all, Canary Tokens is free, so your only investment is time. If you find it useful, there are commercial options too, but you can start small and decide the value. 
