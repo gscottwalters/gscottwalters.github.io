@@ -1,31 +1,39 @@
 ---
 layout: post
 title: "Canary Tokens"
-date: 2026-12-29 12:00:00 -0600
+date: 2026-12-29 08:00:00 -0600
 categories: [security,lab]
 ---
-# Canary Tokens
-
-I was surfing for some new podcasts, and I stumbled upon an episode of [Changelog](https://changelog.com/podcast), with an interview with Haroon Meer. The episode was on [Canary Tokens](https://canarytokens.org/) and digital trip wires. These are easy and cheap to implement, and help raise visibility if your services become compromised. And it's free. 
+I was looking for new podcasts and stumbled upon an episode of [Changelog](https://changelog.com/podcast/683) with Haroon Meer, the founder of Thinkst, the company behind [Canarytokens](https://canarytokens.org/). The episode was on canary tokens and digital tripwires. They are simple to implement and help raise visibility if your services become compromised.
 
 ## What is a Canary Token?
 
-A bit of a history lesson, natural gas is odorless and poisonous; the rotten egg smell is added to help humans detect leaks. Back in early days of mining, canaries were taken with the miners to help detect natural gas. If the canary passed out (or died) then the miners were evacuated for safety. 
+A bit of a history lesson: carbon monoxide is odorless and deadly, and coal miners had no easy way to detect it. So they carried canaries, which are far more sensitive to it than people. If the canary passed out, the miners got out. The canary acts as a warning signal to take action, while you can.
 
-In modern systems architecture, we don't have literal birds which can act as a signal for trouble. Instead, you can implement a digital tripwire, or Canary Tokens, to signal a data leak. 
+In modern systems architecture, we don't have literal birds to signal trouble. Instead, you can plant a digital tripwire, a canary token, to signal a breach.
 
-## Isn't this a Honey Pot? 
+## Isn't this a Honey Pot?
 
-No, not really. A honey pot is a security service meant to attract malicious bots so you can see how they behave. For example, a honey pot may mascaraed as an unsecured Kubernetes cluster waiting to be discovered and attacked. The owners of the pot can then trace and block networks which this attacks originate as a means to prevent future, more sophisticated attacks. 
+They're related, but not the same. A honey pot is a decoy system that attracts attackers so you can watch how they behave. For example, a honey pot may masquerade as an unsecured Kubernetes cluster waiting to be discovered and attacked. Its owners can then trace and block the networks from which these attacks originate.
 
-Canary Tokens are almost the opposite. If your token is captured AND someone attempts to use it, then you get a notification that something is wrong and your system is insecure. 
+A canary token is much smaller: a single decoy that does nothing until someone uses it. If your token is captured AND someone attempts to use it, you get a notification that something is wrong and your system is insecure.
 
 ## How do I use Canary Tokens?
 
-I have a homelab, which is behind a firewall and only a handful of services exposed, but I'm not a security expert. So I created a fake AWS access key and secret key and put it in my credentials file. This way, if something does manage to crack my machine and steal my keys, I'll know. 
+I have a homelab, which is behind a firewall with only a handful of services exposed, but I'm not a security expert. So I created a fake AWS access key and secret key and put them in my credentials file. This way, if something does manage to crack my machine and steal my keys, I'll know.
 
-There are several other *canaries* which can be used. The Canary Token website can create terraform scripts which can create canary services in AWS. There are also credit card canaries which you can add to digital wallets or password vaults, and even database canaries which can monitor for specific queries in MySQL or SQL Server databases. 
+One tip: put the fake key under a tempting profile name other than `default`, so your own tools don't trip it.
 
-## Bottomline
+```ini
+[prod-admin]
+aws_access_key_id = <your canary access key>
+aws_secret_access_key = <your canary secret key>
+```
 
-Canary Tokens won't prevent unauthorized access to your network. But, they offer an extra layer of visibility should something attempt to use information gained either through malicious intent or poor practices. And best of all, Canary Tokens is free, so your only investment is time. If you find it useful, there are commercial options too, but you can start small and decide the value. 
+If the token fires, Canarytokens sends an email alert. At that point I'd take the machine off the network, work out how they got in, and rotate my real keys.
+
+There are several other canaries you can use. The Canarytokens website can generate Terraform that creates decoy resources in AWS. There are credit card canaries you can keep in a password vault, and database canaries that alert you if someone loads a stolen MySQL dump or touches a decoy object in SQL Server.
+
+## Bottom line
+
+Canary tokens won't prevent unauthorized access to your network. But they offer an extra layer of visibility should someone attempt to use information gained through malicious intent or poor practices. And best of all, Canarytokens is free, so your only investment is time. Thinkst has commercial options too, but you can start small and decide the value.
